@@ -1,0 +1,25 @@
+{
+  "nodes": [
+    {"id": "internet", "type": "entry", "label": "Internet"},
+    {"id": "web01", "type": "host", "label": "Web Server web01"},
+    {"id": "web02", "type": "host", "label": "Web Server web02"},
+    {"id": "appsvc", "type": "identity", "label": "App Service Account"},
+    {"id": "jenkins", "type": "host", "label": "Jenkins CI"},
+    {"id": "admin", "type": "identity", "label": "Domain Admin"},
+    {"id": "vault", "type": "asset", "label": "Secrets Vault"},
+    {"id": "db01", "type": "asset", "label": "Customer Database", "crown_jewel": true},
+    {"id": "backups", "type": "asset", "label": "Backup Store", "crown_jewel": true}
+  ],
+  "edges": [
+    {"from": "internet", "to": "web01", "technique": "Exploit public-facing app (T1190)", "weight": 3},
+    {"from": "internet", "to": "web02", "technique": "Exploit public-facing app (T1190)", "weight": 4},
+    {"from": "web01", "to": "appsvc", "technique": "Steal service-account creds", "weight": 2},
+    {"from": "web02", "to": "appsvc", "technique": "Steal service-account creds", "weight": 2},
+    {"from": "appsvc", "to": "db01", "technique": "Valid accounts (T1078)", "weight": 1},
+    {"from": "appsvc", "to": "jenkins", "technique": "Reuse creds / lateral move (SSH)", "weight": 2},
+    {"from": "jenkins", "to": "admin", "technique": "OS credential dumping (T1003)", "weight": 3},
+    {"from": "admin", "to": "vault", "technique": "Access secrets manager", "weight": 1},
+    {"from": "admin", "to": "db01", "technique": "Valid accounts (T1078)", "weight": 1},
+    {"from": "vault", "to": "backups", "technique": "Valid accounts (T1078)", "weight": 1}
+  ]
+}
